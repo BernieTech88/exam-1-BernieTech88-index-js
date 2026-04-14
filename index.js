@@ -75,7 +75,7 @@ function coutsDistributeur(salles, jours) {
  * @param {number} jours
  * @returns {number}
  */
-function prixMinimumBillet(salles, jours) {
+function minTicketPrice(salles, jours) {
     const billets = billetsParAn(salles, jours);
     const couts = coutsSalariaux(salles, jours) + coutsDistributeur(salles, jours);
     return Number((couts / billets).toFixed(3));
@@ -87,7 +87,7 @@ function prixMinimumBillet(salles, jours) {
 function main() {
     const rooms = Number(prompt("Nombre de salles en activité")) ?? 0;
     const days = Number(prompt("Nombre de jours ouvert")) ?? 0;
-    alert(`Prix minimum d'un billet : ${prixMinimumBillet(rooms, days)}`);
+    alert(`Prix minimum d'un billet : ${minTicketPrice(rooms, days)}`);
 }
 
 main();
